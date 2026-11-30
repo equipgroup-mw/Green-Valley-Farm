@@ -6,13 +6,13 @@
 
   <link rel="icon" type="image/png" href="browser.png">
   <link rel="apple-touch-icon" href="browser.png">
-  <meta name="theme-color" content="#100525">
+  <meta name="theme-color" content="#06240f">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="TTTHEME Investiment">
+  <meta name="apple-mobile-web-app-title" content="Green Valley Farm">
   <link rel="manifest" href="manifest.json">
 
-  <title>TTTHEME Investiment Farm: Data Hub</title>
+  <title>Green Valley Farm — Data Hub</title>
 
   <!-- Libre Baskerville (display) + Libre Franklin (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,25 +27,25 @@
 
   <style>
     /* ─────────────────────────────────────────────────
-       BRAND TOKENS  (derived from the Theme Investment logo)
+       BRAND TOKENS  (Green Valley Farm: brand green + white, mango orange accent)
        ───────────────────────────────────────────────── */
     :root {
       /* Core palette */
-      --purple:        #100525;   /* logo dark purple  (was --navy) */
-      --purple-mid:    #2a1553;   /* hover / dropdown surface on dark */
-      --violet:        #3a1d6b;   /* secondary button (reports) */
-      --violet-hover:  #4b2a85;
-      --orange:        #F89503;   /* logo orange gold  (was --gold) */
-      --orange-hover:  #ffa82e;
-      --orange-deep:   #8a5200;   /* orange for TEXT on light backgrounds (passes contrast) */
-      --cream:         #FEFEFD;   /* logo white */
-      --bg:            #efeaee;   /* page background */
-      --bg-soft:       #f8f5f7;   /* tinted card */
-      --bg-dropdown:   #e4dde4;
-      --muted:         #57505f;   /* body text on light */
-      --muted-footer:  #6a6372;
-      --line:          #d9d1da;
-      --white:         #FEFEFD;
+      --green-deep:        #06240f;   /* deep green: dark surfaces + text */
+      --green-deep-mid:    #0f3d1c;   /* hover / dropdown surface on dark */
+      --green:        #02731A;   /* brand green #02731A: secondary button (reports) */
+      --green-hover:  #038a20;
+      --orange:        #FFA41B;   /* mango orange: accent + primary action */
+      --orange-hover:  #FFB84D;
+      --orange-deep:   #8a4f00;   /* orange for TEXT on light backgrounds (passes contrast) */
+      --cream:         #FFFFFF;   /* white */
+      --bg:            #edf2ec;   /* page background */
+      --bg-soft:       #f5f9f4;   /* tinted card */
+      --bg-dropdown:   #dde6da;
+      --muted:         #44574a;   /* body text on light */
+      --muted-footer:  #566a5b;
+      --line:          #cfd9cd;
+      --white:         #FFFFFF;
 
       /* Typography */
       --font-serif: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
@@ -57,9 +57,9 @@
       --r-pill: 100px;
 
       /* Shadows */
-      --shadow-card:  0 1px 3px rgba(16,5,37,.06), 0 8px 24px rgba(16,5,37,.08);
-      --shadow-dark:  0 14px 34px rgba(16,5,37,.28);
-      --shadow-hover: 0 12px 36px rgba(16,5,37,.16), 0 2px 8px rgba(16,5,37,.06);
+      --shadow-card:  0 1px 3px rgba(6,36,15,.06), 0 8px 24px rgba(6,36,15,.08);
+      --shadow-dark:  0 14px 34px rgba(6,36,15,.28);
+      --shadow-hover: 0 12px 36px rgba(6,36,15,.16), 0 2px 8px rgba(6,36,15,.06);
 
       /* Transitions */
       --ease: cubic-bezier(0.4, 0, 0.2, 1);
@@ -71,11 +71,11 @@
     body {
       background-color: var(--bg);
       background-image:
-        radial-gradient(ellipse 900px 520px at 50% 0%, rgba(254,254,253,.95) 0%, transparent 70%),
-        radial-gradient(ellipse 55% 45% at 105% 105%, rgba(16,5,37,.06) 0%, transparent 55%);
+        radial-gradient(ellipse 900px 520px at 50% 0%, rgba(255,255,255,.95) 0%, transparent 70%),
+        radial-gradient(ellipse 55% 45% at 105% 105%, rgba(6,36,15,.06) 0%, transparent 55%);
       font-family: var(--font-sans);
       font-weight: 300;
-      color: var(--purple);
+      color: var(--green-deep);
       min-height: 100vh;
       padding: 3.5rem 1.25rem 5.5rem;
       display: flex;
@@ -132,11 +132,13 @@
     .header-logo {
       width: 104px;
       height: 104px;
-      border-radius: 50%;
+      border-radius: 28px;
+      background: #ffffff;
       display: block;
-      object-fit: cover;
+      object-fit: contain;
+      padding: 6px;
       margin-bottom: 1.1rem;
-      box-shadow: 0 10px 28px rgba(16,5,37,.25);
+      box-shadow: 0 10px 28px rgba(6,36,15,.25);
     }
 
     .header-eyebrow {
@@ -153,7 +155,7 @@
       font-family: var(--font-serif);
       font-size: clamp(2.2rem, 6vw, 3.5rem);
       font-weight: 400;
-      color: var(--purple);
+      color: var(--green-deep);
       letter-spacing: -.02em;
       line-height: 1.05;
       margin-bottom: 1.1rem;
@@ -181,7 +183,7 @@
       display: inline-flex;
       align-items: center;
       gap: .55rem;
-      background: var(--purple);
+      background: var(--green-deep);
       color: var(--cream);
       font-family: var(--font-sans);
       font-weight: 500;
@@ -203,7 +205,7 @@
 
     .install-btn {
       background: var(--orange);
-      color: var(--purple);
+      color: var(--green-deep);
       border: none;
       min-height: 44px;
       padding: 0 1.5rem;
@@ -269,7 +271,7 @@
        ───────────────────────────────────────────────── */
     .card {
       background: var(--white);
-      border: 1px solid rgba(16,5,37,.06);
+      border: 1px solid rgba(6,36,15,.06);
       border-radius: var(--r-card);
       padding: 2rem 2rem 2.1rem;
       display: flex;
@@ -284,7 +286,7 @@
     .card:hover {
       transform: translateY(-5px);
       box-shadow: var(--shadow-hover);
-      border-color: rgba(248,149,3,.35);
+      border-color: rgba(255,164,27,.35);
     }
 
     .card.full-width { grid-column: span 2; }
@@ -303,7 +305,7 @@
     .card-icon {
       width: 32px;
       height: 32px;
-      color: var(--purple);
+      color: var(--green-deep);
       margin-bottom: .85rem;
       line-height: 0;
     }
@@ -312,7 +314,7 @@
       font-family: var(--font-serif);
       font-size: 1.5rem;
       font-weight: 400;
-      color: var(--purple);
+      color: var(--green-deep);
       margin-bottom: .5rem;
     }
 
@@ -324,26 +326,26 @@
       flex-grow: 1;
     }
 
-    /* ── Dark purple variant ────────────────────────── */
+    /* ── Deep green variant ────────────────────────── */
     .card-dark {
-      background: var(--purple);
+      background: var(--green-deep);
       border-color: transparent;
       box-shadow: var(--shadow-dark);
     }
 
     .card-dark .card-icon { color: var(--orange); }
     .card-dark h2 { color: var(--cream); }
-    .card-dark > p { color: rgba(254,254,253,.74); }
+    .card-dark > p { color: rgba(255,255,255,.74); }
 
     .card-dark:hover {
       border-color: transparent;
-      box-shadow: 0 16px 44px rgba(16,5,37,.4), 0 2px 8px rgba(16,5,37,.2);
+      box-shadow: 0 16px 44px rgba(6,36,15,.4), 0 2px 8px rgba(6,36,15,.2);
     }
 
     /* ── Tinted variant ─────────────────────────────── */
     .card-soft {
       background: var(--bg-soft);
-      border-color: rgba(16,5,37,.05);
+      border-color: rgba(6,36,15,.05);
     }
 
     /* ─────────────────────────────────────────────────
@@ -372,11 +374,11 @@
     .btn:hover  { transform: translateY(-2px); }
     .btn:active { transform: translateY(0); }
 
-    .btn-orange { background: var(--orange); color: var(--purple); }
+    .btn-orange { background: var(--orange); color: var(--green-deep); }
     .btn-orange:hover { background: var(--orange-hover); }
 
-    .btn-violet { background: var(--violet); color: var(--cream); }
-    .btn-violet:hover { background: var(--violet-hover); }
+    .btn-green { background: var(--green); color: var(--cream); }
+    .btn-green:hover { background: var(--green-hover); }
 
     /* Focus visible */
     .btn:focus-visible,
@@ -392,7 +394,7 @@
        DROPDOWN  (dark card variant)
        ───────────────────────────────────────────────── */
     .dropdown-btn {
-      background: var(--purple-mid);
+      background: var(--green-deep-mid);
       color: var(--cream);
       font-family: var(--font-sans);
       font-weight: 500;
@@ -400,7 +402,7 @@
       min-height: 52px;
       padding: 0 1.4rem;
       border-radius: var(--r-pill);
-      border: 1px solid rgba(254,254,253,.16);
+      border: 1px solid rgba(255,255,255,.16);
       width: 100%;
       cursor: pointer;
       display: flex;
@@ -413,14 +415,14 @@
     }
 
     .dropdown-btn:hover {
-      background: #35196a;
+      background: #16502a;
       transform: translateY(-1px);
     }
 
     /* ── Light-card dropdown variant ───────────────── */
     .dropdown-btn-light {
       background: var(--bg);
-      color: var(--purple);
+      color: var(--green-deep);
       font-family: var(--font-sans);
       font-weight: 500;
       font-size: .9rem;
@@ -445,7 +447,7 @@
     }
 
     .dropdown-btn-light .dropdown-count {
-      background: var(--purple);
+      background: var(--green-deep);
       color: var(--cream);
     }
 
@@ -457,7 +459,7 @@
 
     .dropdown-count {
       background: var(--orange);
-      color: var(--purple);
+      color: var(--green-deep);
       font-size: .72rem;
       font-weight: 600;
       min-width: 22px;
@@ -498,13 +500,13 @@
     }
 
     .card-dark .mini-card {
-      background: rgba(254,254,253,.96);
-      border: 1px solid rgba(254,254,253,.3);
+      background: rgba(255,255,255,.96);
+      border: 1px solid rgba(255,255,255,.3);
     }
 
     .card-white-db .mini-card {
       background: var(--bg);
-      border: 1px solid rgba(16,5,37,.06);
+      border: 1px solid rgba(6,36,15,.06);
     }
 
     .mini-card {
@@ -520,13 +522,13 @@
     .mini-card:hover {
       transform: translateY(-3px);
       background: var(--white);
-      box-shadow: 0 6px 20px rgba(16,5,37,.12);
+      box-shadow: 0 6px 20px rgba(6,36,15,.12);
     }
 
     .mini-card-icon {
       width: 24px;
       height: 24px;
-      color: var(--purple);
+      color: var(--green-deep);
       margin-bottom: .75rem;
       line-height: 0;
     }
@@ -536,7 +538,7 @@
       font-family: var(--font-serif);
       font-size: 1rem;
       font-weight: 400;
-      color: var(--purple);
+      color: var(--green-deep);
       margin-bottom: .3rem;
     }
 
@@ -553,7 +555,7 @@
       align-items: center;
       gap: .35rem;
       min-height: 40px;
-      background: var(--purple);
+      background: var(--green-deep);
       color: var(--cream);
       font-family: var(--font-sans);
       font-size: .78rem;
@@ -570,7 +572,7 @@
     }
 
     .mini-btn:hover {
-      background: var(--violet);
+      background: var(--green);
       transform: translateY(-1px);
     }
 
@@ -578,7 +580,7 @@
        DASHBOARD STRIP
        ───────────────────────────────────────────────── */
     .dashboard-strip {
-      background: var(--purple);
+      background: var(--green-deep);
       border-radius: var(--r-card);
       padding: 1.75rem 2rem;
       display: flex;
@@ -621,7 +623,7 @@
 
     .dashboard-text p {
       font-size: .88rem;
-      color: rgba(254,254,253,.74);
+      color: rgba(255,255,255,.74);
       line-height: 1.6;
       max-width: 440px;
     }
@@ -652,9 +654,9 @@
     .footer .lock-ph svg { width: 100%; height: 100%; display: block; }
 
     .footer a {
-      color: var(--purple);
+      color: var(--green-deep);
       text-decoration: none;
-      border-bottom: 1px solid rgba(16,5,37,.25);
+      border-bottom: 1px solid rgba(6,36,15,.25);
       transition: color var(--dur) var(--ease),
                   border-color var(--dur) var(--ease);
     }
@@ -674,8 +676,8 @@
       background: var(--white);
       padding: .55rem 1.1rem;
       border-radius: 40px;
-      box-shadow: 0 4px 20px rgba(16,5,37,.12);
-      border: 1px solid rgba(16,5,37,.07);
+      box-shadow: 0 4px 20px rgba(6,36,15,.12);
+      border: 1px solid rgba(6,36,15,.07);
       display: flex;
       align-items: center;
       gap: .55rem;
@@ -700,7 +702,7 @@
       bottom: 28px;
       left: 50%;
       transform: translateX(-50%) translateY(80px);
-      background: var(--purple);
+      background: var(--green-deep);
       color: var(--cream);
       padding: .72rem 1.5rem;
       border-radius: 60px;
@@ -710,7 +712,7 @@
       display: flex;
       align-items: center;
       gap: .65rem;
-      box-shadow: 0 8px 28px rgba(16,5,37,.3);
+      box-shadow: 0 8px 28px rgba(6,36,15,.3);
       z-index: 9999;
       opacity: 0;
       pointer-events: none;
@@ -726,7 +728,7 @@
 
     .toast-spinner {
       width: 14px; height: 14px;
-      border: 2px solid rgba(254,254,253,.25);
+      border: 2px solid rgba(255,255,255,.25);
       border-top-color: var(--orange);
       border-radius: 50%;
       animation: spin .7s linear infinite;
@@ -790,6 +792,10 @@
         padding: 1.5rem 1.4rem;
       }
 
+      /* flex-basis was being read as HEIGHT in column direction (stretched the card) */
+      .dashboard-text { flex: 0 0 auto; width: 100%; }
+      .dashboard-strip .btn { width: 100%; }
+
       .dashboard-strip::after {
         width: 140px; height: 100px;
         right: 12px; top: auto; bottom: 12px;
@@ -819,8 +825,8 @@
          HEADER
          ══════════════════════════════════════════ -->
     <header class="header">
-      <img class="header-logo" src="browser.png" alt="Theme Investment logo">
-      <p class="header-eyebrow">TTTHEME Investiment &middot; Internal Tools</p>
+      <img class="header-logo" src="browser.png" alt="Green Valley Farm logo">
+      <p class="header-eyebrow">Green Valley Farm &middot; Internal Tools</p>
       <h1>Data Hub</h1>
       <div class="header-rule"></div>
       <p class="header-sub">Access farm forms, database, and insights from a single command centre.</p>
@@ -847,7 +853,7 @@
          ══════════════════════════════════════════ -->
     <div class="card-grid">
 
-      <!-- ── DATA ENTRY FORMS  (dark purple · full-width · dropdown) ── -->
+      <!-- ── DATA ENTRY FORMS  (deep green · full-width · dropdown) ── -->
       <div class="card card-dark full-width">
         <div class="card-icon">
           <!-- ICON: data entry forms (32px) -->
@@ -1026,7 +1032,7 @@
         <h2>Monthly Reports</h2>
         <p>Operational reports covering production performance, financial outcomes, and variance analysis throughout the year.</p>
         <a href="#"
-           class="btn btn-violet launch-link" data-label="Monthly Reports"
+           class="btn btn-green launch-link" data-label="Monthly Reports"
            rel="noopener">
           <!-- ICON (small): folder -->
           <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
