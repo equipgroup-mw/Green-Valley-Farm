@@ -1,11 +1,11 @@
 {
-  "name": "TTTHEME Investiment Farm - Data Hub",
-  "short_name": "TTTHEME Farm",
+  "name": "Green Valley Farm - Data Hub",
+  "short_name": "Green Valley",
   "description": "Farm data collection and management tools",
-  "start_url": "/TTTHEME-Investiment-Farm/",
+  "start_url": "/Green-Valley-Farm/",
   "display": "standalone",
-  "background_color": "#100525",
-  "theme_color": "#F89503",
+  "background_color": "#FFFFFF",
+  "theme_color": "#02731A",
   "orientation": "portrait-primary",
   "icons": [
     {
