@@ -273,6 +273,8 @@
       margin: 0;
     }
 
+    .farm-stats:empty { display: none; }
+
     .farm-stats {
       font-size: clamp(12px, 3vw, 14px);
       color: var(--sand);
@@ -750,6 +752,21 @@
       color: var(--gold-dim);
     }
 
+    /* ---------- LARGE SCREENS (desktop / large tablet) ---------- */
+    @media (min-width: 1000px) and (min-height: 600px) {
+      .control-buttons { right: 28px; gap: 20px; }
+      .control-button { width: 60px; height: 60px; }
+      .button-label { font-size: 12px; padding: 3px 9px; }
+      .back-link { top: 28px; left: 28px; }
+      .header { top: 28px; }
+      .header h1 { font-size: 24px; padding: 14px 26px; }
+      .header h1 span { font-size: 12px; }
+      .block-label { font-size: 14px; }
+      .farm-info { left: 28px; bottom: 28px; max-width: 380px; padding: 18px 24px; gap: 6px; }
+      .farm-name { font-size: 22px; }
+      .farm-stats { font-size: 16px; }
+    }
+
     /* ---------- RESPONSIVE ADJUSTMENTS ---------- */
     @media (max-height: 700px) {
       .info-panel.visible, .stats-panel.visible { height: 65vh; }
@@ -816,6 +833,7 @@
   <div class="farm-info" id="farmInfo">
     <p class="farm-name" id="farmNameDisplay">Green Valley Farm</p>
     <p class="farm-stats" id="farmStatsDisplay">Syncing live data...</p>
+    <p class="farm-stats" id="farmTreesDisplay"></p>
   </div>
 
   <div id="map-container">
@@ -969,7 +987,7 @@
 
     // Published-to-web CSV link of the LAND sheet (File → Share → Publish to web → CSV).
     // This is the ONLY data source. New rows added to the sheet are picked up automatically.
-    const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTkZCIWgk47pn7thxB_Pm2iRSDFSfDuEtuEpuGg91e--4It8twa8Dvv4dYOe7pykgWL7hw3uc5iqMqp/pub?gid=0&single=true&output=csv';
+    const CSV_URL = 'PASTE_YOUR_PUBLISHED_LAND_CSV_URL_HERE';
 
     const REFRESH_MS = 5 * 60 * 1000;   // re-check the sheet every 5 minutes while the page is open
 
@@ -1025,11 +1043,15 @@
     const blocksPanelSubtitle = d3.select("#blocks-panel-subtitle");
 
     const farmStatsDisplay = d3.select("#farmStatsDisplay");
+    const farmTreesDisplay = d3.select("#farmTreesDisplay");
 
     const projection = d3.geoIdentity().reflectY(true);
     const path = d3.geoPath().projection(projection);
 
-    let geoData = null;
+    let geoData = null;       // the version currently drawn (rotated in portrait)
+    let baseGeo = null;       // as loaded from the file (landscape)
+    let rotatedGeo = null;    // turned 90° so the farm fills a portrait screen
+    let rotated = false;
     let blockSelection = null;
     let clickLayer = null;
     let blockLabels = null;
@@ -1105,13 +1127,31 @@
       return () => element.removeEventListener('keydown', handleKeyDown);
     }
 
+    // ----- Portrait / landscape -----
+    // Turn the farm 90° counter-clockwise (x,y) → (-y,x) so its long side runs top-to-bottom.
+    function rotateCoords(c) { return typeof c[0] === 'number' ? [-c[1], c[0]] : c.map(rotateCoords); }
+    function rotateGeo(g) {
+      return Object.assign({}, g, { features: g.features.map(f =>
+        Object.assign({}, f, { geometry: Object.assign({}, f.geometry, { coordinates: rotateCoords(f.geometry.coordinates) }) })) });
+    }
+    // Picks the right version for the current screen shape. Returns true if it changed.
+    function applyOrientation() {
+      const wantRotated = height > width;
+      if (geoData && wantRotated === rotated) return false;
+      rotated = wantRotated;
+      geoData = rotated ? rotatedGeo : baseGeo;
+      featureByKey = {};
+      geoData.features.forEach(f => { featureByKey[normName(featureName(f))] = f; });
+      return true;
+    }
+
     // Fit the farm into the free space between the header, the controls and the info card
     function fitMap() {
       const wide = width >= 900;
       const p = {
         top:    wide ? 110 : 120,
         right:  wide ? 110 : 84,
-        bottom: wide ? 100 : 120,
+        bottom: wide ? 110 : (height > width ? 170 : 120),   // portrait: leave room for the info card
         left:   wide ? 110 : 20
       };
       projection.fitExtent([[p.left, p.top], [Math.max(p.left + 50, width - p.right), Math.max(p.top + 50, height - p.bottom)]], geoData);
@@ -1239,7 +1279,7 @@
       farmStatsDisplay.text("Connecting…");
 
       try {
-        geoData = await d3.json(GEOJSON_URL);
+        baseGeo = await d3.json(GEOJSON_URL);
       } catch (error) {
         console.error("✗ Could not load map:", error);
         loadingScreen.classed('hidden', true);
@@ -1248,8 +1288,8 @@
         return;
       }
 
-      featureByKey = {};
-      geoData.features.forEach(f => { featureByKey[normName(featureName(f))] = f; });
+      rotatedGeo = rotateGeo(baseGeo);
+      applyOrientation();
 
       await loadSheet(true);
       updateFarmInfo();
@@ -1277,14 +1317,15 @@
     function updateFarmInfo() {
       if (!sheetOk && sheetBlocks.length === 0) {
         farmStatsDisplay.text(`${geoData ? geoData.features.length : 0} blocks · data offline`);
+        farmTreesDisplay.text('');
         return;
       }
-      farmStatsDisplay.text(`${sheetBlocks.length} blocks · ${totalFarmArea.toFixed(1)} ha · ${fmt(totalTrees)} trees`);
+      farmStatsDisplay.text(`${sheetBlocks.length} blocks · ${totalFarmArea.toFixed(1)} ha`);
+      farmTreesDisplay.text(`${fmt(totalTrees)} trees`);
     }
 
-    function initMap() {
-      fitMap();
-
+    function drawBlocks() {
+      mapGroup.selectAll('g.blocks').remove();
       blockSelection = mapGroup.append("g").attr("class", "blocks")
         .selectAll("path")
         .data(geoData.features)
@@ -1312,6 +1353,20 @@
           }
         });
 
+    }
+
+    // Rebuild every layer from the current geoData (used when the screen turns)
+    function redrawAll() {
+      removeClickLayer();
+      removeBlockLabels();
+      drawBlocks();
+      addClickLayer();
+      addBlockLabels();
+    }
+
+    function initMap() {
+      fitMap();
+      drawBlocks();
       addClickLayer();
       initZoom();
       addBlockLabels();
@@ -1809,16 +1864,29 @@
         svg.attr("viewBox", `0 0 ${width} ${height}`);
 
         if (geoData) {
-          fitMap();
+          if (applyOrientation()) {
+            // The device turned: swap to the portrait / landscape version of the farm
+            selectedBlock = null;
+            selectedBlockIndex = -1;
+            hideAllPanels();
+            header.classed("hidden", false);
+            farmInfo.classed("hidden", false);
+            fitMap();
+            redrawAll();
+            currentTransform = d3.zoomIdentity;
+            svg.call(zoomBehavior.transform, d3.zoomIdentity);
+          } else {
+            fitMap();
 
-          svg.selectAll("path.block, path.block-click-target").attr("d", d => {
-            try { return path(d); } catch (e) { return null; }
-          });
-          removeClickLayer(); addClickLayer();
-          removeBlockLabels(); addBlockLabels();
-          if (selectedBlock) {
-            const feature = featureByKey[normName(selectedBlock)];
-            if (feature) focusOnBlock(feature);
+            svg.selectAll("path.block, path.block-click-target").attr("d", d => {
+              try { return path(d); } catch (e) { return null; }
+            });
+            removeClickLayer(); addClickLayer();
+            removeBlockLabels(); addBlockLabels();
+            if (selectedBlock) {
+              const feature = featureByKey[normName(selectedBlock)];
+              if (feature) focusOnBlock(feature);
+            }
           }
         }
         if (searchDropdown.style("display") === "block") adjustSearchDropdownPosition();
