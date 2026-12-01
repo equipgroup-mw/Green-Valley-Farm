@@ -102,7 +102,7 @@
       position:fixed; bottom:calc(20px + var(--sab)); left:50%;
       transform:translateX(-50%) translateY(80px);
       background:var(--navy); color:#fff; padding:10px 20px; border-radius:24px;
-      font-size:12px; border:1px solid rgba(255,164,27,.3);
+      font-size:12px; border: none;
       box-shadow:0 4px 20px rgba(0,0,0,.3);
       transition:transform .35s cubic-bezier(.34,1.56,.64,1);
       z-index:500; white-space:nowrap;
@@ -141,7 +141,7 @@
       line-height: 1.2;
       font-family: 'Playfair Display', serif;
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,164,27,0.3);
+      border: none;
     }
     
     .header h1 span {
@@ -168,8 +168,9 @@
     }
     .back-link .control-button { text-decoration: none; }
     .back-link:active .control-button { transform: scale(0.92); background: var(--gold); color: var(--navy); }
-    .back-link:focus-visible .control-button { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .back-link:focus-visible .control-button { outline: 3px solid var(--brand); outline-offset: 2px; }
     .back-link svg { width: 22px; height: 22px; display: block; }
+    .control-button svg { width: 55%; height: 55%; display: block; }
 
     /* Search dropdown */
     .search-dropdown {
@@ -212,8 +213,8 @@
     
     .search-dropdown input:focus {
       outline: none;
-      border-color: var(--gold);
-      box-shadow: 0 0 0 2px rgba(255,164,27, 0.2);
+      border-color: var(--brand);
+      box-shadow: 0 0 0 2px rgba(2,115,26,0.2);
     }
     
     .search-results-list {
@@ -257,7 +258,7 @@
       background: var(--navy);
       border-radius: 12px;
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,164,27,0.3);
+      border: none;
       box-shadow: 0 4px 12px rgba(6,36,15,0.08);
       max-width: min(280px, 45vw);
     }
@@ -373,7 +374,7 @@
       padding: 2px 6px;
       border-radius: 10px;
       backdrop-filter: blur(4px);
-      border: 1px solid rgba(255,164,27,0.3);
+      border: none;
     }
     
     .control-button {
@@ -381,7 +382,7 @@
       height: clamp(44px, 10vw, 52px);
       border-radius: 50%;
       background: #fff;
-      border: 1px solid rgba(255,164,27,0.3);
+      border: none;
       box-shadow: 0 4px 12px rgba(6,36,15,0.12);
       display: flex;
       align-items: center;
@@ -485,7 +486,7 @@
       height: clamp(36px, 8vw, 44px);
       border-radius: 50%;
       background: rgba(255,164,27,0.15);
-      border: 1px solid rgba(255,164,27,0.3);
+      border: none;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -562,7 +563,7 @@
       padding: 4px 12px;
       border-radius: 20px;
       box-shadow: 0 2px 6px rgba(6,36,15,0.08);
-      border: 1px solid rgba(255,164,27,0.3);
+      border: none;
     }
 
     /* Stats panels - FIXED HEADER VISIBILITY */
@@ -641,7 +642,7 @@
       padding: 0;
       overflow: hidden;
       display: none;
-      border: 1px solid rgba(255,164,27,0.3);
+      border: none;
     }
     
     .help-panel.visible {
@@ -670,7 +671,7 @@
       height: clamp(36px, 8vw, 40px);
       border-radius: 50%;
       background: rgba(255,164,27,0.15);
-      border: 1px solid rgba(255,164,27,0.3);
+      border: none;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -792,7 +793,13 @@
   <!-- Back to the main Data Hub page -->
   <a class="back-link" id="back-link" href="index.html" aria-label="Back to Data Hub">
     <span class="control-button" aria-hidden="true">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+	<path d="M0 0h24v24H0z" fill="none" />
+	<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+		<path d="m9 14l-4-4l4-4" />
+		<path d="M5 10h11a4 4 0 1 1 0 8h-1" />
+	</g>
+</svg>
     </span>
     <span class="button-label">Hub</span>
   </a>
@@ -839,27 +846,45 @@
     
     <div class="control-buttons">
       <div class="control-button-wrapper">
-        <button id="summary-button" class="control-button" aria-label="Show farm summary">📊</button>
+        <button id="summary-button" class="control-button" aria-label="Show farm summary"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+	<path d="M0 0h24v24H0z" fill="none" />
+	<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 13a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zm12-4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1zM9 5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1zM4 20h14" />
+</svg></button>
         <span class="button-label">Summary</span>
       </div>
       <div class="control-button-wrapper">
-        <button id="blocks-button" class="control-button" aria-label="Show all blocks">🌱</button>
+        <button id="blocks-button" class="control-button" aria-label="Show all blocks"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+	<path d="M0 0h24v24H0z" fill="none" />
+	<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 15h10v4a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2zm5-6a6 6 0 0 0-6-6H3v2a6 6 0 0 0 6 6h3m0 0a6 6 0 0 1 6-6h3v1a6 6 0 0 1-6 6h-3m0 3V9" />
+</svg></button>
         <span class="button-label">Blocks</span>
       </div>
       <div class="control-button-wrapper">
-        <button id="search-button" class="control-button" aria-label="Search blocks">🔍</button>
+        <button id="search-button" class="control-button" aria-label="Search blocks"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+	<path d="M0 0h24v24H0z" fill="none" />
+	<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0m18 11l-6-6" />
+</svg></button>
         <span class="button-label">Search</span>
       </div>
       <div class="control-button-wrapper">
-        <button id="prev-block" class="control-button" aria-label="Previous block">←</button>
+        <button id="prev-block" class="control-button" aria-label="Previous block"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+	<path d="M0 0h24v24H0z" fill="none" />
+	<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12l6 6m-6-6l6-6" />
+</svg></button>
         <span class="button-label">Prev</span>
       </div>
       <div class="control-button-wrapper">
-        <button id="next-block" class="control-button" aria-label="Next block">→</button>
+        <button id="next-block" class="control-button" aria-label="Next block"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+	<path d="M0 0h24v24H0z" fill="none" />
+	<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-6 6l6-6m-6-6l6 6" />
+</svg></button>
         <span class="button-label">Next</span>
       </div>
       <div class="control-button-wrapper">
-        <button id="help-button" class="control-button" aria-label="Show help">❓</button>
+        <button id="help-button" class="control-button" aria-label="Show help"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+	<path d="M0 0h24v24H0z" fill="none" />
+	<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 8a3.5 3 0 0 1 3.5-3h1A3.5 3 0 0 1 16 8a3 3 0 0 1-2 3a3 4 0 0 0-2 4m0 4v.01" />
+</svg></button>
         <span class="button-label">Help</span>
       </div>
     </div>
@@ -921,19 +946,19 @@
       </div>
       <div class="help-item">
         <h3>Farm Summary</h3>
-        <p>Use the 📊 button to view overall farm statistics aggregated from Harvesting and Irrigation records.</p>
+        <p>Use the Summary button to view overall farm statistics aggregated from Harvesting and Irrigation records.</p>
       </div>
       <div class="help-item">
         <h3>All Blocks</h3>
-        <p>The 🌱 button shows a complete list of all blocks with their key metrics from the Land and Harvesting sheets.</p>
+        <p>The Blocks button shows a complete list of all blocks with their key metrics from the Land and Harvesting sheets.</p>
       </div>
       <div class="help-item">
         <h3>Search</h3>
-        <p>Tap 🔍 to search for specific blocks by name (e.g., M1, M2). Results appear as you type.</p>
+        <p>Tap Search to search for specific blocks by name (e.g., M1, M2). Results appear as you type.</p>
       </div>
       <div class="help-item">
         <h3>Navigation</h3>
-        <p>Use ← → buttons to cycle through blocks in order.</p>
+        <p>Use the Prev and Next buttons to cycle through blocks in order.</p>
       </div>
       <div class="help-item">
         <h3>Color Legend</h3>
@@ -1587,22 +1612,22 @@
 
       const html = `
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 0 10px;">
-          <div style="background:var(--navy);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px;border:1px solid rgba(255,164,27,0.25);">
+          <div style="background:var(--navy);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px;border: none;">
             <span style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.09em;">Total Area</span>
             <span style="font-size:clamp(20px,5vw,26px);font-weight:700;color:#fff;font-family:'Playfair Display',serif;line-height:1.1;">${totalArea.toFixed(1)}<span style="font-size:13px;color:var(--sand);font-family:'DM Sans',sans-serif;font-weight:400;"> ha</span></span>
             <span style="font-size:11px;color:var(--sand);">${totalBlocks} blocks total</span>
           </div>
-          <div style="background:var(--navy);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px;border:1px solid rgba(255,164,27,0.25);">
+          <div style="background:var(--navy);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px;border: none;">
             <span style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.09em;">Total Harvest</span>
             <span style="font-size:clamp(20px,5vw,26px);font-weight:700;color:#fff;font-family:'Playfair Display',serif;line-height:1.1;">${totalHarvestKg > 0 ? (totalHarvestKg/1000).toFixed(1) : '—'}<span style="font-size:13px;color:var(--sand);font-family:'DM Sans',sans-serif;font-weight:400;"> t</span></span>
             <span style="font-size:11px;color:var(--sand);">${blocksWithHarvest} active blocks</span>
           </div>
-          <div style="background:linear-gradient(135deg,#134a25,#06240f);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px;border:1px solid rgba(255,164,27,0.2);">
+          <div style="background:linear-gradient(135deg,#134a25,#06240f);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px;border: none;">
             <span style="font-size:10px;font-weight:700;color:var(--gold-lt);text-transform:uppercase;letter-spacing:.09em;">Avg Bunch Wt</span>
             <span style="font-size:clamp(20px,5vw,26px);font-weight:700;color:#fff;font-family:'Playfair Display',serif;line-height:1.1;">${avgBunchWeight > 0 ? avgBunchWeight.toFixed(1) : '—'}<span style="font-size:13px;color:var(--sand);font-family:'DM Sans',sans-serif;font-weight:400;"> kg</span></span>
             <span style="font-size:11px;color:var(--sand);">per bunch</span>
           </div>
-          <div style="background:linear-gradient(135deg,#134a25,#06240f);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px;border:1px solid rgba(255,164,27,0.2);">
+          <div style="background:linear-gradient(135deg,#134a25,#06240f);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px;border: none;">
             <span style="font-size:10px;font-weight:700;color:var(--gold-lt);text-transform:uppercase;letter-spacing:.09em;">Irrigation</span>
             <span style="font-size:clamp(20px,5vw,26px);font-weight:700;color:#fff;font-family:'Playfair Display',serif;line-height:1.1;">${totalIrrFuel.toFixed(0)}<span style="font-size:13px;color:var(--sand);font-family:'DM Sans',sans-serif;font-weight:400;"> L</span></span>
             <span style="font-size:11px;color:var(--sand);">${totalIrrSessions} sessions</span>
@@ -1610,7 +1635,7 @@
         </div>
 
         ${topBlock && topBlockHarvest > 0 ? `
-        <div style="margin:0 0 14px;padding:12px 16px;background:rgba(255,164,27,0.08);border-radius:12px;border:1px solid rgba(255,164,27,0.25);display:flex;align-items:center;justify-content:space-between;gap:12px;">
+        <div style="margin:0 0 14px;padding:12px 16px;background:rgba(255,164,27,0.08);border-radius:12px;border: none;display:flex;align-items:center;justify-content:space-between;gap:12px;">
           <div style="min-width:0;">
             <div style="font-size:10px;font-weight:700;color:var(--gold-dim);text-transform:uppercase;letter-spacing:.09em;margin-bottom:3px;">🏆 Top Block</div>
             <div style="font-size:17px;font-weight:700;color:var(--navy);font-family:'Playfair Display',serif;">${topBlock}</div>
