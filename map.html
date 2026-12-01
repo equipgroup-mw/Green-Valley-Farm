@@ -170,7 +170,9 @@
     .back-link:active .control-button { transform: scale(0.92); background: var(--gold); color: var(--navy); }
     .back-link:focus-visible .control-button { outline: 3px solid var(--brand); outline-offset: 2px; }
     .back-link svg { width: 22px; height: 22px; display: block; }
-    .control-button svg { width: 55%; height: 55%; display: block; }
+    .control-button svg { width: 55%; height: 55%; display: block; pointer-events: none; background: none; }
+    .control-button { -webkit-tap-highlight-color: transparent; outline: none; }
+    .control-button:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
 
     /* Search dropdown */
     .search-dropdown {
@@ -794,7 +796,6 @@
   <a class="back-link" id="back-link" href="index.html" aria-label="Back to Data Hub">
     <span class="control-button" aria-hidden="true">
       <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
-	<path d="M0 0h24v24H0z" fill="none" />
 	<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
 		<path d="m9 14l-4-4l4-4" />
 		<path d="M5 10h11a4 4 0 1 1 0 8h-1" />
@@ -807,7 +808,7 @@
   <div class="header" id="header">
     <h1 id="page-title">🥭 Green Valley Farm<span>Live Map</span></h1>
     <div id="searchDropdown" class="search-dropdown" role="search" aria-hidden="true">
-      <input type="text" id="block-search" placeholder="Search blocks (M1, M2...)..." autocomplete="off" aria-label="Search blocks by name" />
+      <input type="text" id="block-search" placeholder="Search blocks (Block 1, Block 2...)" autocomplete="off" aria-label="Search blocks by name" />
       <div id="search-results" class="search-results-list" role="listbox"></div>
     </div>
   </div>
@@ -847,42 +848,36 @@
     <div class="control-buttons">
       <div class="control-button-wrapper">
         <button id="summary-button" class="control-button" aria-label="Show farm summary"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
-	<path d="M0 0h24v24H0z" fill="none" />
 	<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 13a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zm12-4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1zM9 5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1zM4 20h14" />
 </svg></button>
         <span class="button-label">Summary</span>
       </div>
       <div class="control-button-wrapper">
         <button id="blocks-button" class="control-button" aria-label="Show all blocks"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
-	<path d="M0 0h24v24H0z" fill="none" />
 	<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 15h10v4a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2zm5-6a6 6 0 0 0-6-6H3v2a6 6 0 0 0 6 6h3m0 0a6 6 0 0 1 6-6h3v1a6 6 0 0 1-6 6h-3m0 3V9" />
 </svg></button>
         <span class="button-label">Blocks</span>
       </div>
       <div class="control-button-wrapper">
         <button id="search-button" class="control-button" aria-label="Search blocks"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
-	<path d="M0 0h24v24H0z" fill="none" />
 	<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0m18 11l-6-6" />
 </svg></button>
         <span class="button-label">Search</span>
       </div>
       <div class="control-button-wrapper">
         <button id="prev-block" class="control-button" aria-label="Previous block"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
-	<path d="M0 0h24v24H0z" fill="none" />
 	<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12l6 6m-6-6l6-6" />
 </svg></button>
         <span class="button-label">Prev</span>
       </div>
       <div class="control-button-wrapper">
         <button id="next-block" class="control-button" aria-label="Next block"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
-	<path d="M0 0h24v24H0z" fill="none" />
 	<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-6 6l6-6m-6-6l6 6" />
 </svg></button>
         <span class="button-label">Next</span>
       </div>
       <div class="control-button-wrapper">
         <button id="help-button" class="control-button" aria-label="Show help"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
-	<path d="M0 0h24v24H0z" fill="none" />
 	<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 8a3.5 3 0 0 1 3.5-3h1A3.5 3 0 0 1 16 8a3 3 0 0 1-2 3a3 4 0 0 0-2 4m0 4v.01" />
 </svg></button>
         <span class="button-label">Help</span>
@@ -923,8 +918,8 @@
             <tr>
               <th>Block</th>
               <th style="text-align:right">Size (ha)</th>
-              <th style="text-align:right">Harvest (kg)</th>
-              <th style="text-align:right">Avg (kg)</th>
+              <th style="text-align:right">Trees</th>
+              <th style="text-align:right">Trees/ha</th>
             </tr>
           </thead>
           <tbody id="blocks-table-body"></tbody>
@@ -942,19 +937,19 @@
     <div class="help-panel-content">
       <div class="help-item">
         <h3>Exploring Blocks</h3>
-        <p>Tap any block on the map to view detailed statistics including block size, land distribution, harvest weight, and irrigation details.</p>
+        <p>Tap any block on the map to view its land area, share of the farm, number of trees and tree density.</p>
       </div>
       <div class="help-item">
         <h3>Farm Summary</h3>
-        <p>Use the Summary button to view overall farm statistics aggregated from Harvesting and Irrigation records.</p>
+        <p>Use the Summary button to view overall farm statistics: total area, total trees, average density and the largest block.</p>
       </div>
       <div class="help-item">
         <h3>All Blocks</h3>
-        <p>The Blocks button shows a complete list of all blocks with their key metrics from the Land and Harvesting sheets.</p>
+        <p>The Blocks button shows a complete list of all blocks with their area and tree counts from the land sheet.</p>
       </div>
       <div class="help-item">
         <h3>Search</h3>
-        <p>Tap Search to search for specific blocks by name (e.g., M1, M2). Results appear as you type.</p>
+        <p>Tap Search to find a block by name (e.g., Block 1). Results appear as you type.</p>
       </div>
       <div class="help-item">
         <h3>Navigation</h3>
@@ -969,37 +964,30 @@
 
   <script>
   (function(){
-    // ========== ALPHA-ELIM DATA CONFIG (ALIGNED WITH DASHBOARD) ==========
-    const COLUMNS = {
-      LAND: {
-        BLOCK: 'Block',
-        SIZE_HA: 'Block Size (ha)'
-      },
-      HARVEST: {
-        BLOCK: 'BLOCK',
-        BUNCH_WEIGHT: 'AVERAGE BUNCH WEIGHT (KG)',
-        QUANTITY_KG: 'QUANTITY HARVESTED (KG)',
-        DATE: 'DATE OF HARVESTING'
-      },
-      IRRIGATION: {
-        BLOCK: 'BLOCK',
-        FUEL_L: 'FUEL (litres)',
-        DATE: 'DATE'
-      }
-    };
+    // ========== CONFIG ==========
+    const GEOJSON_URL = 'GreenValleyFarm.geojson';
 
-    // Google Sheets CSV URLs - UPDATE THESE WITH YOUR PUBLISHED URLs
-    const CSV_URLS = {
-      LAND: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTkZCIWgk47pn7thxB_Pm2iRSDFSfDuEtuEpuGg91e--4It8twa8Dvv4dYOe7pykgWL7hw3uc5iqMqp/pub?gid=0&single=true&output=csv'
+    // Published-to-web CSV link of the LAND sheet (File → Share → Publish to web → CSV).
+    // This is the ONLY data source. New rows added to the sheet are picked up automatically.
+    const CSV_URL = 'PASTE_YOUR_PUBLISHED_LAND_CSV_URL_HERE';
+
+    const REFRESH_MS = 5 * 60 * 1000;   // re-check the sheet every 5 minutes while the page is open
+
+    // Header names are matched ignoring case/extra spaces; alternatives are accepted too.
+    const COLUMNS = {
+      BLOCK: ['Block Name', 'Block', 'Name'],
+      AREA:  ['Land Area (ha)', 'Block Size (ha)', 'Area (ha)', 'Area'],
+      TREES: ['Number of Trees', 'No. of Trees', 'Trees']
     };
 
     // ========== APP STATE ==========
     let totalFarmArea = 0;
-
-    // Data stores
-    let landData = {};
-    let harvestData = {};
-    let irrigationData = {};
+    let totalTrees = 0;
+    let landData = {};        // key: normalised block name → { name, size, trees }
+    let sheetBlocks = [];     // block names in sheet order
+    let sheetOk = false;
+    let lastFetch = 0;
+    let featureByKey = {};    // key: normalised block name → geojson feature
 
     // UI Elements
     const mapContainer = document.getElementById("map-container");
@@ -1011,38 +999,37 @@
     const header = d3.select("#header");
     const farmInfo = d3.select("#farmInfo");
     const loadingScreen = d3.select("#loading-screen");
-    
+
     const summaryButton = d3.select("#summary-button");
     const blocksButton = d3.select("#blocks-button");
     const searchButton = d3.select("#search-button");
     const prevButton = d3.select("#prev-block");
     const nextButton = d3.select("#next-block");
     const helpButton = d3.select("#help-button");
-    
+
     const blockPanel = d3.select("#block-panel");
     const summaryPanel = d3.select("#summary-panel");
     const blocksPanel = d3.select("#blocks-panel");
     const helpPanel = d3.select("#help-panel");
     const overlay = d3.select("#overlay");
-    
+
     const searchDropdown = d3.select("#searchDropdown");
     const blockSearch = d3.select("#block-search");
     const searchResults = d3.select("#search-results");
-    
+
     const blockPanelTitle = d3.select("#block-panel-title");
     const blockPanelSubtitle = d3.select("#block-panel-subtitle");
     const blockPanelContent = d3.select("#block-panel-content");
     const summaryPanelContent = d3.select("#summary-panel-content");
     const blocksTableBody = d3.select("#blocks-table-body");
     const blocksPanelSubtitle = d3.select("#blocks-panel-subtitle");
-    
+
     const farmStatsDisplay = d3.select("#farmStatsDisplay");
 
     const projection = d3.geoIdentity().reflectY(true);
     const path = d3.geoPath().projection(projection);
 
     let geoData = null;
-    let blocks = [];
     let blockSelection = null;
     let clickLayer = null;
     let blockLabels = null;
@@ -1053,22 +1040,11 @@
     let activePanel = null;
     let lastFocusedElement = null;
 
-    // 🔧 CONFIGURATION
     const config = {
-      colors: {
-        block: "#02731A"  // Single uniform brand green
-      },
-      map: {
-        scale: 0.9,
-        padding: 0.05,
-        labelBaseFontSize: 11,
-        initialZoomFactor: 0.85,
-        offsetX: 30,
-        offsetY: 100
-      }
+      colors: { block: "#02731A" }   // Single uniform brand green
     };
 
-    // ========== UTILITIES (ALIGNED WITH DASHBOARD) ==========
+    // ========== UTILITIES ==========
     function debounce(func, wait) {
       let timeout;
       return function() {
@@ -1076,6 +1052,29 @@
         clearTimeout(timeout);
         timeout = setTimeout(() => func.apply(context, args), wait);
       };
+    }
+
+    const normName = s => String(s == null ? '' : s).trim().toLowerCase().replace(/\s+/g, ' ');
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const fmt = (n, d = 0) => n.toLocaleString('en', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+    function featureName(f) {
+      const p = (f && f.properties) || {};
+      return String(p['Block Name'] ?? p.Block_Name ?? p.Field_Name ?? p.name ?? '').trim();
+    }
+
+    function parseNum(v) {
+      const n = parseFloat(String(v == null ? '' : v).replace(/[^0-9.\-]/g, ''));
+      return isNaN(n) ? 0 : n;
+    }
+
+    function pick(row, candidates) {
+      const keys = Object.keys(row);
+      for (const c of candidates) {
+        const k = keys.find(k => normName(k) === normName(c));
+        if (k !== undefined) return row[k];
+      }
+      return '';
     }
 
     function trapFocus(element) {
@@ -1106,48 +1105,21 @@
       return () => element.removeEventListener('keydown', handleKeyDown);
     }
 
-    function applyMapTransform() {
-      projection.scale(projection.scale() * config.map.initialZoomFactor);
-      const t = projection.translate();
-      projection.translate([t[0] + config.map.offsetX, t[1] + config.map.offsetY]);
+    // Fit the farm into the free space between the header, the controls and the info card
+    function fitMap() {
+      const wide = width >= 900;
+      const p = {
+        top:    wide ? 110 : 120,
+        right:  wide ? 110 : 84,
+        bottom: wide ? 100 : 120,
+        left:   wide ? 110 : 20
+      };
+      projection.fitExtent([[p.left, p.top], [Math.max(p.left + 50, width - p.right), Math.max(p.top + 50, height - p.bottom)]], geoData);
     }
 
-    // ========== SMART DATE PARSER (ALIGNED WITH DASHBOARD) ==========
-    function smartParseDate(val) {
-      if (!val || String(val).trim() === '') return null;
-      const s = String(val).trim();
-      
-      // Try ISO format first
-      if (/^\d{4}-\d{2}-\d{2}/.test(s)) {
-        const d = new Date(s);
-        return isNaN(d.getTime()) ? null : d;
-      }
-      
-      // Try DD/MM/YYYY or MM/DD/YYYY format
-      const parts = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
-      if (parts) {
-        const a = parseInt(parts[1]), b = parseInt(parts[2]), yr = parseInt(parts[3]);
-        let day, mon;
-        if (a > 12) { day = a; mon = b; }
-        else if (b > 12) { day = b; mon = a; }
-        else { day = a; mon = b; }
-        
-        const d = new Date(yr, mon - 1, day);
-        return isNaN(d.getTime()) ? null : d;
-      }
-      
-      const d = new Date(s);
-      return isNaN(d.getTime()) ? null : d;
-    }
-
-    function parseYearMonth(val) {
-      const d = smartParseDate(val);
-      if (!d) return null;
-      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
-    }
-
-    // ========== CSV PARSER (ALPHA-ELIM COMPATIBLE) ==========
+    // ========== CSV PARSER ==========
     function parseCSV(text) {
+      text = text.replace(/^﻿/, '');
       const lines = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
       while (lines.length && lines[lines.length - 1].trim() === '') lines.pop();
       if (lines.length < 2) return [];
@@ -1184,84 +1156,59 @@
     }
 
     async function fetchCSV(url) {
-      if (!url) return [];
       const sep = url.includes('?') ? '&' : '?';
       const res = await fetch(url + sep + '_cb=' + Date.now());
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return parseCSV(await res.text());
     }
 
-    // ========== DATA PROCESSING (ALIGNED WITH DASHBOARD) ==========
+    // ========== DATA PROCESSING ==========
+    // Every row of the sheet is read, so rows appended later are included automatically.
+    // If a block name appears twice, the LATER row wins. Rows like "Total" are skipped.
     function processLandData(rows) {
       landData = {};
-      blocks = [];
+      sheetBlocks = [];
       totalFarmArea = 0;
-      
+      totalTrees = 0;
+
       rows.forEach(r => {
-        const block = String(r[COLUMNS.LAND.BLOCK] || '').trim();
-        const size = parseFloat(r[COLUMNS.LAND.SIZE_HA]) || 0;
-        if (block) {
-          landData[block] = { size };
-          blocks.push(block);
-          totalFarmArea += size;
-        }
+        const name = String(pick(r, COLUMNS.BLOCK)).trim();
+        if (!name || /^total/i.test(name)) return;
+        const key = normName(name);
+        if (!landData[key]) sheetBlocks.push(name);
+        landData[key] = {
+          name,
+          size:  parseNum(pick(r, COLUMNS.AREA)),
+          trees: parseNum(pick(r, COLUMNS.TREES))
+        };
+      });
+
+      sheetBlocks.forEach(b => {
+        const d = landData[normName(b)];
+        totalFarmArea += d.size;
+        totalTrees += d.trees;
       });
     }
 
-    function processHarvestData(rows) {
-      harvestData = {};
-      
-      rows.forEach(r => {
-        const block = String(r[COLUMNS.HARVEST.BLOCK] || '').trim();
-        if (!block) return;
-        
-        // Use QUANTITY HARVESTED (KG) for total weight (aligned with dashboard)
-        const quantity = parseFloat(r[COLUMNS.HARVEST.QUANTITY_KG]) || 0;
-        // Use AVERAGE BUNCH WEIGHT (KG) for average calculation
-        const avgWeight = parseFloat(r[COLUMNS.HARVEST.BUNCH_WEIGHT]) || 0;
-        
-        if (!harvestData[block]) {
-          harvestData[block] = { 
-            totalWeight: 0, 
-            bunchCount: 0,
-            weightSum: 0  // For calculating average
-          };
-        }
-        harvestData[block].totalWeight += quantity;
-        harvestData[block].bunchCount += 1;
-        if (avgWeight > 0) {
-          harvestData[block].weightSum += avgWeight;
-        }
+    const landOf = name => landData[normName(name)] || null;
+
+    // Blocks = sheet rows, plus any map shapes that have no sheet row yet
+    function allBlocks() {
+      const seen = new Set(sheetBlocks.map(normName));
+      const extra = [];
+      if (geoData) geoData.features.forEach(f => {
+        const n = featureName(f);
+        if (n && !seen.has(normName(n))) { seen.add(normName(n)); extra.push(n); }
       });
-      
-      // Calculate per-block average bunch weight
-      Object.keys(harvestData).forEach(block => {
-        const d = harvestData[block];
-        // Average of recorded average bunch weights for this block
-        d.avgWeight = d.bunchCount > 0 && d.weightSum > 0 
-          ? d.weightSum / d.bunchCount 
-          : 0;
-      });
+      return sheetBlocks.concat(extra);
     }
 
-    function processIrrigationData(rows) {
-      irrigationData = {};
-      
-      rows.forEach(r => {
-        const block = String(r[COLUMNS.IRRIGATION.BLOCK] || '').trim();
-        const fuel = parseFloat(r[COLUMNS.IRRIGATION.FUEL_L]) || 0;
-        
-        if (block) {
-          if (!irrigationData[block]) {
-            irrigationData[block] = { fuelUsed: 0, sessions: 0 };
-          }
-          irrigationData[block].fuelUsed += fuel;
-          irrigationData[block].sessions += 1;
-        }
-      });
+    // Blocks that exist on the map (used for search and Prev/Next)
+    function navList() {
+      return allBlocks().filter(b => featureByKey[normName(b)]);
     }
 
-    // ========== TOAST NOTIFICATION (ALIGNED WITH DASHBOARD) ==========
+    // ========== TOAST NOTIFICATION ==========
     function toast(msg, ms) {
       const t = document.getElementById('toast');
       t.textContent = msg;
@@ -1269,51 +1216,75 @@
       setTimeout(() => t.classList.remove('show'), ms || 2800);
     }
 
-    async function loadData() {
+    async function loadSheet(initial) {
+      if (!CSV_URL || CSV_URL.indexOf('PASTE_') === 0) {
+        sheetOk = false;
+        return false;
+      }
       try {
-        loadingScreen.classed('hidden', false);
-        farmStatsDisplay.text("Connecting…");
-        
-        // Load GeoJSON
-        // TODO: swap in the Green Valley Farm geojson when ready
-        geoData = await d3.json("GreenValleyFarm.geojson");
-        
-        // Load CSVs
-        const [landRows, harvestRows, irrigationRows] = await Promise.all([
-          fetchCSV(CSV_URLS.LAND),
-          fetchCSV(CSV_URLS.HARVEST),
-          fetchCSV(CSV_URLS.IRRIGATION)
-        ]);
-        
-        // Process data (aligned with dashboard)
-        processLandData(landRows);
-        processHarvestData(harvestRows);
-        processIrrigationData(irrigationRows);
-        
-        updateFarmInfo();
-        initMap();
-        
-        setTimeout(() => loadingScreen.classed('hidden', true), 300);
-        toast('✓ Map loaded');
-        
-      } catch (error) {
-        console.error("✗ Error loading data:", error);
-        loadingScreen.classed('hidden', true);
-        farmStatsDisplay.text("⚠ Offline");
-        toast('⚠ Could not load data — check CSV URLs');
+        const rows = await fetchCSV(CSV_URL);
+        processLandData(rows);
+        lastFetch = Date.now();
+        sheetOk = true;
+        return true;
+      } catch (err) {
+        console.error('✗ Could not load land CSV:', err);
+        if (initial) sheetOk = false;
+        return false;
       }
     }
 
+    async function loadData() {
+      loadingScreen.classed('hidden', false);
+      farmStatsDisplay.text("Connecting…");
+
+      try {
+        geoData = await d3.json(GEOJSON_URL);
+      } catch (error) {
+        console.error("✗ Could not load map:", error);
+        loadingScreen.classed('hidden', true);
+        farmStatsDisplay.text("⚠ Map file not found");
+        toast('⚠ Could not load ' + GEOJSON_URL);
+        return;
+      }
+
+      featureByKey = {};
+      geoData.features.forEach(f => { featureByKey[normName(featureName(f))] = f; });
+
+      await loadSheet(true);
+      updateFarmInfo();
+      initMap();
+
+      setTimeout(() => loadingScreen.classed('hidden', true), 300);
+      if (sheetOk) toast('✓ Map loaded');
+      else if (CSV_URL.indexOf('PASTE_') === 0) toast('⚠ Add the land CSV link in map.html', 4000);
+      else toast('⚠ Could not load land data — check the CSV link', 4000);
+    }
+
+    // Re-read the sheet (new rows / edits) without reloading the page
+    async function refreshSheet() {
+      const ok = await loadSheet(false);
+      if (!ok) return;
+      updateFarmInfo();
+      if (blockPanel.classed("visible") && selectedBlock) {
+        const f = featureByKey[normName(selectedBlock)];
+        if (f) updateBlockPanel(f);
+      }
+      if (summaryPanel.classed("visible")) updateSummaryPanel();
+      if (blocksPanel.classed("visible")) updateBlocksPanel();
+    }
+
     function updateFarmInfo() {
-      const totalBlocks = blocks.length;
-      farmStatsDisplay.text(`${totalBlocks} blocks · ${totalFarmArea.toFixed(1)} ha`);
+      if (!sheetOk && sheetBlocks.length === 0) {
+        farmStatsDisplay.text(`${geoData ? geoData.features.length : 0} blocks · data offline`);
+        return;
+      }
+      farmStatsDisplay.text(`${sheetBlocks.length} blocks · ${totalFarmArea.toFixed(1)} ha · ${fmt(totalTrees)} trees`);
     }
 
     function initMap() {
-      projection.fitSize([width, height], geoData);
-      applyMapTransform();
-      
-      // Draw blocks with SINGLE UNIFORM GREEN COLOR
+      fitMap();
+
       blockSelection = mapGroup.append("g").attr("class", "blocks")
         .selectAll("path")
         .data(geoData.features)
@@ -1328,7 +1299,7 @@
         .style("stroke", "#ffffff")
         .on("mouseover", function(event, d) {
           const el = d3.select(this);
-          if (el.classed("faded")) return; // don't glow faded blocks
+          if (el.classed("faded")) return;
           if (!el.classed("selected")) {
             el.raise();
             el.attr("filter", "url(#hoverGlow)").attr("stroke-width", "3px");
@@ -1350,10 +1321,10 @@
     function addClickLayer() {
       if (!geoData || !geoData.features) return;
       removeClickLayer();
-      
+
       const strokeValue = getComputedStyle(document.documentElement)
         .getPropertyValue('--click-target-stroke').trim() || '20px';
-      
+
       clickLayer = mapGroup.append("g").attr("class", "click-layer");
 
       clickLayer.selectAll("path")
@@ -1362,7 +1333,7 @@
         .append("path")
         .attr("class", "block-click-target")
         .attr("d", d => { try { return path(d); } catch (e) { return null; } })
-        .attr("data-field", d => d.properties?.Field_Name || "")
+        .attr("data-field", d => featureName(d))
         .style("fill", "transparent")
         .style("stroke", "transparent")
         .style("stroke-width", strokeValue)
@@ -1380,7 +1351,7 @@
     function addBlockLabels() {
       if (!geoData || !geoData.features) return;
       removeBlockLabels();
-      
+
       const labelsGroup = mapGroup.append("g").attr("class", "block-labels");
 
       blockLabels = labelsGroup.selectAll("text")
@@ -1388,13 +1359,13 @@
         .enter()
         .append("text")
         .attr("class", "block-label")
-        .attr("data-field", d => d.properties?.Field_Name || "")
+        .attr("data-field", d => featureName(d))
         .text(d => {
-          const name = d.properties?.Field_Name || "";
-          return name.length > 8 ? name.substring(0, 6) + "…" : name;
+          const name = featureName(d);
+          return name.length > 10 ? name.substring(0, 8) + "…" : name;
         })
-        .attr("x", d => { try { return path.centroid(d)[0]; } catch (e) { return 0; } })
-        .attr("y", d => { try { return path.centroid(d)[1]; } catch (e) { return 0; } });
+        .attr("x", d => { try { return currentTransform.apply(path.centroid(d))[0]; } catch (e) { return 0; } })
+        .attr("y", d => { try { return currentTransform.apply(path.centroid(d))[1]; } catch (e) { return 0; } });
     }
 
     function removeBlockLabels() {
@@ -1427,7 +1398,7 @@
         const dy = bounds[1][1] - bounds[0][1];
         const x = (bounds[0][0] + bounds[1][0]) / 2;
         const y = (bounds[0][1] + bounds[1][1]) / 2;
-        
+
         const targetScale = Math.min(width, height) < 400 ? 0.75 : 0.65;
         const scale = Math.max(1.2, Math.min(5, targetScale / Math.max(dx / (width * 0.65), dy / (height * 0.65))));
         const verticalAnchor = height < 600 ? 0.35 : 0.38;
@@ -1435,7 +1406,6 @@
 
         const newTransform = d3.zoomIdentity.translate(translate[0], translate[1]).scale(scale);
         currentTransform = newTransform;
-        // Animated zoom-in like desktop.html (smooth, 900ms)
         svg.transition().duration(900).ease(d3.easeCubicInOut)
           .call(zoomBehavior.transform, newTransform);
         updateLabelPositions();
@@ -1447,11 +1417,10 @@
     function resetView() {
       selectedBlock = null;
       selectedBlockIndex = -1;
-      // Animated zoom-out like desktop.html (smooth, 700ms)
       svg.transition().duration(700).ease(d3.easeCubicInOut)
         .call(zoomBehavior.transform, d3.zoomIdentity)
         .on("end", () => { currentTransform = d3.zoomIdentity; updateLabelPositions(); });
-      
+
       if (blockSelection) {
         blockSelection
           .classed("faded", false)
@@ -1466,35 +1435,32 @@
     }
 
     function onBlockClick(event, d) {
-      const fieldName = d.properties?.Field_Name;
+      const fieldName = featureName(d);
       if (!fieldName) return;
-      
-      if (selectedBlock === fieldName) { resetView(); return; }
-      
+
+      if (selectedBlock && normName(selectedBlock) === normName(fieldName)) { resetView(); return; }
+
       selectedBlock = fieldName;
-      selectedBlockIndex = blocks.indexOf(fieldName);
-      
-      // Reset all blocks
+      selectedBlockIndex = navList().findIndex(b => normName(b) === normName(fieldName));
+
       blockSelection
         .classed("faded", dd => dd !== d)
         .classed("selected", dd => dd === d)
         .attr("filter", null)
         .attr("stroke-width", "2px");
 
-      // Apply gold glow + thicker stroke to selected block
       const selectedEl = blockSelection.filter(dd => dd === d);
       selectedEl
         .raise()
         .attr("stroke-width", "3.5px")
         .attr("filter", "url(#selectedGlow)");
 
-      // Pulse animation on top of the glow
       selectedEl
         .transition().duration(800)
           .attr("filter", "url(#pulseEffect)")
         .transition().duration(800)
-          .attr("filter", "url(#selectedGlow)"); // settle back to gold glow
-      
+          .attr("filter", "url(#selectedGlow)");
+
       header.classed("hidden", true);
       farmInfo.classed("hidden", true);
       focusOnBlock(d);
@@ -1503,61 +1469,46 @@
       if (blockLabels) blockLabels.classed("hidden", true);
     }
 
-    // ========== BLOCK PANEL METRICS (COMPACT - NO SCROLL) ==========
+    // ========== BLOCK PANEL ==========
     function updateBlockPanel(feature) {
-      const fieldName = feature.properties?.Field_Name;
+      const fieldName = featureName(feature);
       if (!fieldName) return;
-      
+
       blockPanelTitle.text(fieldName);
-      
-      const lData = landData[fieldName] || {};
-      const blockSize = lData.size || 0;
-      const landPercent = totalFarmArea > 0 ? ((blockSize / totalFarmArea) * 100).toFixed(1) : "0.0";
-      
-      const hData = harvestData[fieldName] || {};
-      const avgBunchWeight = hData.avgWeight || 0;
-      const totalHarvestWeight = hData.totalWeight || 0;
-      
-      const iData = irrigationData[fieldName] || {};
-      const irrFuel = iData.fuelUsed || 0;
-      const irrSessions = iData.sessions || 0;
-      
-      blockPanelSubtitle.text(`${blockSize.toFixed(2)} ha · ${landPercent}% of farm`);
-      
-      // Compact bar inline with the subtitle row
-      const barPct = Math.min(100, parseFloat(landPercent));
+
+      const l = landOf(fieldName);
+      const size = l ? l.size : 0;
+      const trees = l ? l.trees : 0;
+      const share = l && totalFarmArea > 0 ? (size / totalFarmArea) * 100 : 0;
+      const density = size > 0 ? trees / size : 0;
+
+      blockPanelSubtitle.text(l ? `${size.toFixed(2)} ha · ${share.toFixed(1)}% of farm` : 'No land data in the sheet yet');
+
+      const barPct = Math.min(100, share);
 
       const html = `
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:0;">
           <div class="detail-row" style="grid-column:span 1; border-right:1px solid var(--sand); padding-right:12px; margin-right:12px;">
-            <span class="detail-label">Block Size</span>
-            <span class="detail-value">${blockSize.toFixed(2)} ha</span>
+            <span class="detail-label">Land Area</span>
+            <span class="detail-value">${l ? size.toFixed(2) + ' ha' : '—'}</span>
           </div>
           <div class="detail-row" style="grid-column:span 1;">
             <span class="detail-label">Farm Share</span>
-            <span class="detail-value">${landPercent}%</span>
+            <span class="detail-value">${l ? share.toFixed(1) + '%' : '—'}</span>
           </div>
           <div class="detail-row" style="grid-column:span 1; border-right:1px solid var(--sand); padding-right:12px; margin-right:12px;">
-            <span class="detail-label">Avg Bunch Wt</span>
-            <span class="detail-value">${avgBunchWeight > 0 ? avgBunchWeight.toFixed(1) + ' kg' : '—'}</span>
+            <span class="detail-label">Trees</span>
+            <span class="detail-value">${l ? fmt(trees) : '—'}</span>
           </div>
           <div class="detail-row" style="grid-column:span 1;">
-            <span class="detail-label">Total Harvested</span>
-            <span class="detail-value">${totalHarvestWeight > 0 ? (totalHarvestWeight/1000).toFixed(1) + ' t' : '—'}</span>
-          </div>
-          <div class="detail-row" style="grid-column:span 1; border-right:1px solid var(--sand); padding-right:12px; margin-right:12px;">
-            <span class="detail-label">Irr. Sessions</span>
-            <span class="detail-value">${irrSessions}</span>
-          </div>
-          <div class="detail-row" style="grid-column:span 1;">
-            <span class="detail-label">Fuel Used</span>
-            <span class="detail-value">${irrFuel.toFixed(1)} L</span>
+            <span class="detail-label">Trees / ha</span>
+            <span class="detail-value">${density > 0 ? fmt(density) : '—'}</span>
           </div>
         </div>
         <div style="margin-top:8px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
             <span style="font-size:11px; font-weight:600; color:var(--forest); opacity:0.75; text-transform:uppercase; letter-spacing:.07em;">Land Allocation</span>
-            <span style="font-size:11px; font-weight:700; color:var(--gold-dim);">${landPercent}% of farm</span>
+            <span style="font-size:11px; font-weight:700; color:var(--gold-dim);">${l ? share.toFixed(1) + '% of farm' : '—'}</span>
           </div>
           <div class="density-chart">
             <div class="density-fill" style="width:${barPct}%"></div>
@@ -1576,12 +1527,12 @@
         window.focusTrapCleanup = trapFocus(panel.node());
       }
     }
-    
+
     function hideAllPanels() {
       blockPanel.classed("visible", false).attr("aria-hidden", "true");
       summaryPanel.classed("visible", false).attr("aria-hidden", "true");
       blocksPanel.classed("visible", false).attr("aria-hidden", "true");
-      
+
       if (activePanel?.node()?.id === 'help-panel' && window.focusTrapCleanup) {
         window.focusTrapCleanup();
         window.focusTrapCleanup = null;
@@ -1590,114 +1541,98 @@
       activePanel = null;
     }
 
-    // ========== SUMMARY PANEL — DASHBOARD CARD LAYOUT ==========
+    // ========== SUMMARY PANEL ==========
     function updateSummaryPanel() {
-      const totalArea = totalFarmArea;
-      const totalBlocks = blocks.length;
-      
-      const allWeights = Object.values(harvestData).map(d => d.avgWeight).filter(w => w > 0);
-      const avgBunchWeight = allWeights.length > 0 
-        ? allWeights.reduce((a,b) => a+b, 0) / allWeights.length : 0;
-      const totalHarvestKg = Object.values(harvestData).reduce((a,b) => a + (b.totalWeight||0), 0);
-      const totalIrrFuel = Object.values(irrigationData).reduce((a,b) => a + (b.fuelUsed||0), 0);
-      const totalIrrSessions = Object.values(irrigationData).reduce((a,b) => a + (b.sessions||0), 0);
-      const blocksWithHarvest = Object.keys(harvestData).filter(b => (harvestData[b]?.totalWeight||0) > 0).length;
-      
-      const sorted = [...blocks].sort((a,b) => (harvestData[b]?.totalWeight||0) - (harvestData[a]?.totalWeight||0));
-      const topBlock = sorted[0];
-      const topBlockHarvest = harvestData[topBlock]?.totalWeight || 0;
+      const list = sheetBlocks.map(b => landOf(b)).filter(Boolean);
+      const totalBlocks = list.length;
+      const avgSize = totalBlocks > 0 ? totalFarmArea / totalBlocks : 0;
+      const avgDensity = totalFarmArea > 0 ? totalTrees / totalFarmArea : 0;
+
+      if (totalBlocks === 0) {
+        summaryPanelContent.html('<div style="padding:18px 4px;color:var(--olive);font-size:14px;">No land data loaded yet.</div>');
+        return;
+      }
+
+      const sorted = [...list].sort((a, b) => b.size - a.size);
+      const top = sorted[0];
+
+      const tile = (bg, label, value, unit, sub, labelColor) => `
+        <div style="background:${bg};border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px;">
+          <span style="font-size:10px;font-weight:700;color:${labelColor};text-transform:uppercase;letter-spacing:.09em;">${label}</span>
+          <span style="font-size:clamp(20px,5vw,26px);font-weight:700;color:#fff;font-family:'Playfair Display',serif;line-height:1.1;">${value}<span style="font-size:13px;color:var(--sand);font-family:'DM Sans',sans-serif;font-weight:400;">${unit}</span></span>
+          <span style="font-size:11px;color:var(--sand);">${sub}</span>
+        </div>`;
 
       const html = `
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 0 10px;">
-          <div style="background:var(--navy);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px;border: none;">
-            <span style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.09em;">Total Area</span>
-            <span style="font-size:clamp(20px,5vw,26px);font-weight:700;color:#fff;font-family:'Playfair Display',serif;line-height:1.1;">${totalArea.toFixed(1)}<span style="font-size:13px;color:var(--sand);font-family:'DM Sans',sans-serif;font-weight:400;"> ha</span></span>
-            <span style="font-size:11px;color:var(--sand);">${totalBlocks} blocks total</span>
-          </div>
-          <div style="background:var(--navy);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px;border: none;">
-            <span style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.09em;">Total Harvest</span>
-            <span style="font-size:clamp(20px,5vw,26px);font-weight:700;color:#fff;font-family:'Playfair Display',serif;line-height:1.1;">${totalHarvestKg > 0 ? (totalHarvestKg/1000).toFixed(1) : '—'}<span style="font-size:13px;color:var(--sand);font-family:'DM Sans',sans-serif;font-weight:400;"> t</span></span>
-            <span style="font-size:11px;color:var(--sand);">${blocksWithHarvest} active blocks</span>
-          </div>
-          <div style="background:linear-gradient(135deg,#134a25,#06240f);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px;border: none;">
-            <span style="font-size:10px;font-weight:700;color:var(--gold-lt);text-transform:uppercase;letter-spacing:.09em;">Avg Bunch Wt</span>
-            <span style="font-size:clamp(20px,5vw,26px);font-weight:700;color:#fff;font-family:'Playfair Display',serif;line-height:1.1;">${avgBunchWeight > 0 ? avgBunchWeight.toFixed(1) : '—'}<span style="font-size:13px;color:var(--sand);font-family:'DM Sans',sans-serif;font-weight:400;"> kg</span></span>
-            <span style="font-size:11px;color:var(--sand);">per bunch</span>
-          </div>
-          <div style="background:linear-gradient(135deg,#134a25,#06240f);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px;border: none;">
-            <span style="font-size:10px;font-weight:700;color:var(--gold-lt);text-transform:uppercase;letter-spacing:.09em;">Irrigation</span>
-            <span style="font-size:clamp(20px,5vw,26px);font-weight:700;color:#fff;font-family:'Playfair Display',serif;line-height:1.1;">${totalIrrFuel.toFixed(0)}<span style="font-size:13px;color:var(--sand);font-family:'DM Sans',sans-serif;font-weight:400;"> L</span></span>
-            <span style="font-size:11px;color:var(--sand);">${totalIrrSessions} sessions</span>
-          </div>
+          ${tile('var(--navy)', 'Total Area', totalFarmArea.toFixed(1), ' ha', `${totalBlocks} blocks total`, 'var(--gold)')}
+          ${tile('var(--navy)', 'Total Trees', fmt(totalTrees), '', 'across all blocks', 'var(--gold)')}
+          ${tile('linear-gradient(135deg,#134a25,#06240f)', 'Avg Block Size', avgSize.toFixed(2), ' ha', 'per block', 'var(--gold-lt)')}
+          ${tile('linear-gradient(135deg,#134a25,#06240f)', 'Avg Density', fmt(avgDensity), ' /ha', 'trees per hectare', 'var(--gold-lt)')}
         </div>
 
-        ${topBlock && topBlockHarvest > 0 ? `
-        <div style="margin:0 0 14px;padding:12px 16px;background:rgba(255,164,27,0.08);border-radius:12px;border: none;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+        <div style="margin:0 0 14px;padding:12px 16px;background:rgba(255,164,27,0.08);border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
           <div style="min-width:0;">
-            <div style="font-size:10px;font-weight:700;color:var(--gold-dim);text-transform:uppercase;letter-spacing:.09em;margin-bottom:3px;">🏆 Top Block</div>
-            <div style="font-size:17px;font-weight:700;color:var(--navy);font-family:'Playfair Display',serif;">${topBlock}</div>
-            <div style="font-size:12px;color:var(--olive);margin-top:2px;">${(topBlockHarvest/1000).toFixed(2)} t · ${landData[topBlock]?.size?.toFixed(2)||'—'} ha</div>
+            <div style="font-size:10px;font-weight:700;color:var(--gold-dim);text-transform:uppercase;letter-spacing:.09em;margin-bottom:3px;">Largest Block</div>
+            <div style="font-size:17px;font-weight:700;color:var(--navy);font-family:'Playfair Display',serif;">${esc(top.name)}</div>
+            <div style="font-size:12px;color:var(--olive);margin-top:2px;">${top.size.toFixed(2)} ha · ${fmt(top.trees)} trees</div>
           </div>
           <div style="background:var(--navy);border-radius:10px;padding:10px 14px;text-align:center;flex-shrink:0;">
-            <div style="font-size:17px;font-weight:700;color:var(--gold);font-family:'Playfair Display',serif;">${harvestData[topBlock]?.avgWeight > 0 ? harvestData[topBlock].avgWeight.toFixed(1) : '—'}</div>
-            <div style="font-size:10px;color:var(--sand);margin-top:1px;">kg avg</div>
+            <div style="font-size:17px;font-weight:700;color:var(--gold);font-family:'Playfair Display',serif;">${totalFarmArea > 0 ? ((top.size / totalFarmArea) * 100).toFixed(1) : '—'}%</div>
+            <div style="font-size:10px;color:var(--sand);margin-top:1px;">of farm</div>
           </div>
-        </div>` : ''}
+        </div>
 
         <div style="font-size:10px;font-weight:700;color:var(--olive);text-transform:uppercase;letter-spacing:.09em;margin-bottom:6px;">Block Breakdown</div>
         <table class="stats-table" style="margin-bottom:12px;">
           <thead><tr>
             <th>Block</th>
             <th style="text-align:right">Size</th>
-            <th style="text-align:right">Harvest</th>
-            <th style="text-align:right">Avg</th>
+            <th style="text-align:right">Trees</th>
+            <th style="text-align:right">Trees/ha</th>
           </tr></thead>
           <tbody>${sorted.map(b => {
-            const sz = (landData[b]?.size||0).toFixed(2);
-            const hw = harvestData[b]?.totalWeight||0;
-            const av = harvestData[b]?.avgWeight||0;
-            const isTop = b === topBlock && topBlockHarvest > 0;
-            return `<tr style="cursor:pointer${isTop?';background:rgba(255,164,27,0.06)':''}" data-block="${b}">
-              <td><span class="badge badge-gold">${b}</span>${isTop?' <span style="font-size:10px">🏆</span>':''}</td>
-              <td style="text-align:right;color:var(--forest)">${sz}</td>
-              <td style="text-align:right;font-weight:${hw>0?700:400};color:${hw>0?'var(--navy)':'var(--sand)'}">
-                ${hw>0?(hw/1000).toFixed(2)+'t':'—'}</td>
-              <td style="text-align:right;color:${av>0?'var(--navy)':'var(--sand)'}">
-                ${av>0?av.toFixed(1):'—'}</td>
+            const dens = b.size > 0 ? b.trees / b.size : 0;
+            return `<tr style="cursor:pointer" data-block="${esc(b.name)}">
+              <td><span class="badge badge-gold">${esc(b.name)}</span></td>
+              <td style="text-align:right;color:var(--forest)">${b.size.toFixed(2)}</td>
+              <td style="text-align:right;font-weight:700;color:var(--navy)">${fmt(b.trees)}</td>
+              <td style="text-align:right;color:var(--navy)">${dens > 0 ? fmt(dens) : '—'}</td>
             </tr>`;
           }).join('')}</tbody>
         </table>
       `;
       summaryPanelContent.html(html);
       summaryPanelContent.selectAll("tr[data-block]").on("click", function() {
-        const blockName = d3.select(this).attr("data-block");
-        const feature = geoData.features.find(f => f.properties?.Field_Name === blockName);
+        const feature = featureByKey[normName(d3.select(this).attr("data-block"))];
         if (feature) { hideAllPanels(); onBlockClick({ currentTarget: null }, feature); }
+        else toast('This block is not on the map yet');
       });
     }
 
     // ========== BLOCKS PANEL ==========
     function updateBlocksPanel() {
-      blocksPanelSubtitle.text(`${blocks.length} blocks · ${totalFarmArea.toFixed(1)} ha`);
+      const list = allBlocks();
+      blocksPanelSubtitle.text(`${list.length} blocks · ${totalFarmArea.toFixed(1)} ha`);
       let html = '';
-      blocks.forEach(blockName => {
-        const lData = landData[blockName] || {};
-        const hData = harvestData[blockName] || {};
-        const size = lData.size || 0;
-        const harvest = hData.totalWeight || 0;
-        const avg = hData.avgWeight || 0;
-        html += `<tr style="cursor:pointer;" data-block="${blockName}" role="option">
-          <td class="stat-name"><span class="badge badge-gold">${blockName}</span></td>
-          <td class="stat-value">${size.toFixed(2)} ha</td>
-          <td class="stat-value">${harvest > 0 ? harvest.toLocaleString('en',{maximumFractionDigits:0}) + ' kg' : '—'}</td>
-          <td class="stat-value">${avg > 0 ? avg.toFixed(1) + ' kg' : '—'}</td>
+      list.forEach(blockName => {
+        const l = landOf(blockName);
+        const onMap = !!featureByKey[normName(blockName)];
+        const size = l ? l.size : 0;
+        const trees = l ? l.trees : 0;
+        const dens = size > 0 ? trees / size : 0;
+        html += `<tr style="cursor:pointer;${onMap ? '' : 'opacity:.55;'}" data-block="${esc(blockName)}" role="option">
+          <td class="stat-name"><span class="badge badge-gold">${esc(blockName)}</span></td>
+          <td class="stat-value">${l ? size.toFixed(2) + ' ha' : '—'}</td>
+          <td class="stat-value">${l ? fmt(trees) : '—'}</td>
+          <td class="stat-value">${dens > 0 ? fmt(dens) : '—'}</td>
         </tr>`;
       });
       blocksTableBody.html(html);
       blocksTableBody.selectAll("tr").on("click", function() {
-        const blockName = d3.select(this).attr("data-block");
-        const feature = geoData.features.find(f => f.properties?.Field_Name === blockName);
+        const feature = featureByKey[normName(d3.select(this).attr("data-block"))];
         if (feature) { hideAllPanels(); onBlockClick({ currentTarget: null }, feature); showPanel(blockPanel); }
+        else toast('This block is not on the map yet');
       });
     }
 
@@ -1713,17 +1648,17 @@
           adjustSearchDropdownPosition();
         }
       });
-      
+
       blockSearch.on("input", debounce(function() {
         const query = this.value.toLowerCase().trim();
         searchResults.html("");
-        
-        if (query.length < 2) {
-          if (query.length === 0) searchDropdown.style("display", "none");
+
+        if (query.length < 1) {
+          searchDropdown.style("display", "none");
           return;
         }
 
-        const matches = blocks.filter(b => 
+        const matches = navList().filter(b =>
           b.toLowerCase().includes(query)
         ).slice(0, 10);
 
@@ -1739,9 +1674,7 @@
             .attr("tabindex", "0")
             .text(block)
             .on("click", function() {
-              const feature = geoData.features.find(f => 
-                f.properties?.Field_Name === block
-              );
+              const feature = featureByKey[normName(block)];
               if (feature) {
                 onBlockClick({ currentTarget: null }, feature);
                 hideSearchDropdown();
@@ -1753,17 +1686,17 @@
             });
         });
       }, 250));
-      
+
       document.addEventListener('click', e => {
         if (!e.target.closest('.header')) hideSearchDropdown();
       });
-      
+
       window.addEventListener('resize', debounce(adjustSearchDropdownPosition, 150));
-      
+
       blockSearch.on("keydown", function(event) {
         const items = searchResults.selectAll(".search-result-item").nodes();
         if (!items.length || items[0].textContent === "No blocks found") return;
-        
+
         if (event.key === "ArrowDown") {
           event.preventDefault();
           moveHighlight(1, items);
@@ -1780,23 +1713,23 @@
         }
       });
     }
-    
+
     function moveHighlight(direction, items) {
       const current = searchResults.select(".highlighted");
       let newIndex = -1;
-      
+
       if (current.empty()) {
         newIndex = direction > 0 ? 0 : items.length - 1;
       } else {
         const currentIndex = Array.from(items).indexOf(current.node());
         newIndex = (currentIndex + direction + items.length) % items.length;
       }
-      
+
       searchResults.selectAll(".highlighted").classed("highlighted", false);
       d3.select(items[newIndex]).classed("highlighted", true);
       items[newIndex].scrollIntoView({ block: "nearest" });
     }
-    
+
     function adjustSearchDropdownPosition() {
       const dropdown = searchDropdown.node();
       if (!dropdown || searchDropdown.style("display") === "none") return;
@@ -1809,7 +1742,7 @@
       searchDropdown.style("display", "block").attr("aria-hidden", "false");
       setTimeout(() => { blockSearch.node().focus(); adjustSearchDropdownPosition(); }, 100);
     }
-    
+
     function hideSearchDropdown() {
       searchDropdown.style("display", "none").attr("aria-hidden", "true");
       searchDropdown.classed("flipped", false);
@@ -1840,20 +1773,21 @@
     }
 
     function selectPreviousBlock() {
-      if (blocks.length === 0) return;
-      const newIndex = selectedBlockIndex === -1 ? blocks.length - 1 : (selectedBlockIndex - 1 + blocks.length) % blocks.length;
-      navigateToBlock(newIndex);
+      const list = navList();
+      if (list.length === 0) return;
+      const newIndex = selectedBlockIndex === -1 ? list.length - 1 : (selectedBlockIndex - 1 + list.length) % list.length;
+      navigateToBlock(list[newIndex]);
     }
-    
+
     function selectNextBlock() {
-      if (blocks.length === 0) return;
-      const newIndex = selectedBlockIndex === -1 ? 0 : (selectedBlockIndex + 1) % blocks.length;
-      navigateToBlock(newIndex);
+      const list = navList();
+      if (list.length === 0) return;
+      const newIndex = selectedBlockIndex === -1 ? 0 : (selectedBlockIndex + 1) % list.length;
+      navigateToBlock(list[newIndex]);
     }
-    
-    function navigateToBlock(index) {
-      const blockName = blocks[index];
-      const feature = geoData.features.find(f => f.properties?.Field_Name === blockName);
+
+    function navigateToBlock(blockName) {
+      const feature = featureByKey[normName(blockName)];
       if (feature) onBlockClick({ currentTarget: null }, feature);
     }
 
@@ -1868,32 +1802,37 @@
       setupSearch();
       setupHelp();
       svg.on("click", (event) => { if (event.target?.tagName?.toLowerCase() === 'svg') resetView(); });
-      
+
       window.addEventListener("resize", debounce(() => {
         width = mapContainer.clientWidth;
         height = mapContainer.clientHeight;
         svg.attr("viewBox", `0 0 ${width} ${height}`);
-        
+
         if (geoData) {
-          projection.fitSize([width, height], geoData);
-          applyMapTransform();
-          
+          fitMap();
+
           svg.selectAll("path.block, path.block-click-target").attr("d", d => {
             try { return path(d); } catch (e) { return null; }
           });
           removeClickLayer(); addClickLayer();
           removeBlockLabels(); addBlockLabels();
           if (selectedBlock) {
-            const feature = geoData.features.find(f => f.properties?.Field_Name === selectedBlock);
+            const feature = featureByKey[normName(selectedBlock)];
             if (feature) focusOnBlock(feature);
           }
         }
         if (searchDropdown.style("display") === "block") adjustSearchDropdownPosition();
       }, 250));
+
+      // Keep data fresh: new sheet rows appear without reloading the page
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && Date.now() - lastFetch > 60 * 1000) refreshSheet();
+      });
+      setInterval(() => { if (!document.hidden) refreshSheet(); }, REFRESH_MS);
     }
 
     // ========== PWA / FULLSCREEN HANDLING ==========
-    if (window.matchMedia('(display-mode: standalone)').matches || 
+    if (window.matchMedia('(display-mode: standalone)').matches ||
         window.navigator.standalone === true) {
       document.documentElement.classList.add('standalone');
     }
@@ -1915,7 +1854,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', loadData);
-    
+
   })();
   </script>
 </body>
