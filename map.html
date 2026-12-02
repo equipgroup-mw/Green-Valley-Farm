@@ -153,22 +153,38 @@
       box-shadow: 0 4px 12px rgba(0,46,21,0.15);
       font-weight: 700;
       pointer-events: auto;
-      display: inline-block;
       max-width: 100%;
-      white-space: normal;
       line-height: 1.2;
       font-family: 'Libre Baskerville', serif;
       backdrop-filter: blur(8px);
       border: none;
+
+      /* logo alignment */
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
     }
-    
-    .header h1 span {
+
+    /* the old rule was ".header h1 span": rename it so it doesn't hit the new spans */
+    .header h1 .page-sub {
       font-size: 10px;
       color: var(--gold-dim);
       letter-spacing: .12em;
       text-transform: uppercase;
       display: block;
       margin-top: 2px;
+    }
+
+    /* the recolourable logo */
+    .title-logo {
+      display: block;
+      flex-shrink: 0;
+      height: 40px;
+      aspect-ratio: 1500 / 1018;            /* matches your cropped logo.svg */
+      background-color: var(--logo-green);  /* ← change this one line to recolour */
+      -webkit-mask: url("logo-gvf.svg") center / contain no-repeat;
+              mask: url("logo-gvf.svg") center / contain no-repeat;
     }
 
     /* Back to Data Hub */
@@ -825,7 +841,8 @@
       .back-link { top: 28px; left: 28px; }
       .header { top: 28px; }
       .header h1 { font-size: 24px; padding: 14px 26px; }
-      .header h1 span { font-size: 12px; }
+      .header h1 .page-sub { font-size: 12px; }
+      .title-logo { height: 82px; }
       .block-label { font-size: 14px; }
       .farm-info { left: 28px; bottom: 28px; max-width: 380px; padding: 18px 24px; gap: 6px; }
       .farm-name { font-size: 22px; }
@@ -850,6 +867,7 @@
       .control-button { width: 40px; height: 40px; font-size: 18px; }
       .button-label { font-size: 8px; padding: 2px 4px; }
       .header h1 { font-size: 16px; padding: 8px 12px; }
+      .title-logo { height: 30px; }
     }
 
     @media (orientation: landscape) and (max-height: 450px) {
@@ -888,7 +906,10 @@
   </a>
 
   <div class="header" id="header">
-    <h1 id="page-title">🥭 Green Valley Farm<span>Live Map</span></h1>
+    <h1 id="page-title">
+      <span class="title-logo" role="img" aria-label="Green Valley Farm logo"></span>
+      <span class="title-text">Green Valley Farm<span class="page-sub">Live Map</span></span>
+    </h1>
     <div id="searchDropdown" class="search-dropdown" role="search" aria-hidden="true">
       <input type="text" id="block-search" placeholder="Search blocks (Block 1, Block 2...)" autocomplete="off" aria-label="Search blocks by name" />
       <div id="search-results" class="search-results-list" role="listbox"></div>
@@ -961,7 +982,7 @@
       </div>
       <div class="control-button-wrapper">
         <button id="help-button" class="control-button" aria-label="Show help"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
-	<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 8a3.5 3 0 0 1 3.5-3h1A3.5 3 0 0 1 16 8a3 3 0 0 1-2 3a3 4 0 0 0-2 4m0 4v.01" />
+	<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 8a3.5 3.5 0 0 1 3.5-3h1A3.5 3.5 0 0 1 16 8a3 3 0 0 1-2 3a3 4 0 0 0-2 4m0 4v.01" />
 </svg></button>
         <span class="button-label">Help</span>
       </div>

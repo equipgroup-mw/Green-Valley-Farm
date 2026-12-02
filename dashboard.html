@@ -101,9 +101,12 @@ header {
   position: sticky; top: 0; z-index: 100; min-height: 60px;
 }
 .logo-group { display:flex; align-items:center; gap:12px; }
-.logo-icon {
-  width:36px; height:36px; background:var(--gold); border-radius:8px;
-  display:flex; align-items:center; justify-content:center; font-size:19px; flex-shrink:0;
+.logo-mark {
+  height: 57px;          /* width follows automatically (~65px) */
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+  object-fit: contain;
 }
 .logo-text h1 {
   font-family:'Libre Baskerville',serif; font-size:clamp(14px,3vw,19px);
@@ -373,7 +376,7 @@ tr:last-child td { border-bottom:none; }
 
 <header>
   <div class="logo-group">
-    <div class="logo-icon"><img src="logoOG-greenWhite.png" alt="Green Valley Farm logo" style="width:100%;height:100%;object-fit:contain;display:block;"/></div>
+    <img class="logo-mark" src="logo-gvf.svg" alt="Green Valley Farm logo"/>
     <div class="logo-text"><h1>Green Valley Farm</h1><span>Operations Dashboard</span></div>
   </div>
   <div class="header-right">
